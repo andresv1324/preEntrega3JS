@@ -3,51 +3,51 @@ let nombreAlumno
 let apellidoAlumno
 let respuesta
 
-let carga=0
-let contador=0
-let nota=0
-let aux=0
+let carga = true
+let contador = 0
+let nota = 0
+let sumaNotas = 0
 
 const materia = "INGLES"
 
 /* Solicitud De Nombre*/
-nombreAlumno= prompt("Ingresar nombre del Alumno")
-apellidoAlumno= prompt("Ingresar apellido del Alumno")
+nombreAlumno = prompt("Ingresar nombre del Alumno")
+apellidoAlumno = prompt("Ingresar apellido del Alumno")
 const nombreCompleto = nombreAlumno + " " + apellidoAlumno;
 
 /* Informe De Accion*/
-alert("Realizaremos La carga de notas de " + materia + " Para el Alumno\n\n "+ nombreCompleto)
+alert("Realizaremos La carga de notas de " + materia + " Para el Alumno\n\n " + nombreCompleto)
 
-while(carga==0){
+while(carga == true){
     /* Peticion De Notas*/
     nota = Number(prompt("Ingrese las notas una por una a continuacion"))
-    aux = nota+aux
+    sumaNotas = nota + sumaNotas
     contador ++
 
-    respuesta="continuar"
-    while(respuesta =="continuar"){
+    respuesta = true
+    while(respuesta == true){
         respuesta = prompt("Desea contionuar con la Carga\nEscribe SI/NO para seguir")
+        respuesta = respuesta.toLowerCase()
 
-        if (respuesta=="SI" || respuesta=="si"){
+        if (respuesta == "si"){
             /* Condicion Para Continuar*/
             alert("Coninuamos con la siguiente nota")
-            respuesta="fin"
-        }else if (respuesta=="NO" || respuesta =="no"){
+            respuesta = false
+        }else if (respuesta == "no"){
             /* Condicion De Saida*/
             alert("Terminamos con la carga de notas")
-            respuesta="fin"
-            carga=1
-            nota =aux
+            respuesta = false
+            carga = false
         }else{
             /* Condicion De Error*/
             alert("Opcion Invalida")
-            respuesta="continuar"
+            respuesta = true
         }
     }
 }
 
 /* Calculo Del Promedio*/
-let promedio = nota/contador
+let promedio = sumaNotas / contador
 
 /* Informar Resultado*/
 alert("El promedio del Alumno " + nombreCompleto + "\nEs de: "+ promedio + " para "+ materia)
