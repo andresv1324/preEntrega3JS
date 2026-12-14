@@ -1,28 +1,50 @@
 /* Declaracion De variables Iniciales*/
-let nombreAlumno
-let apellidoAlumno
-let respuesta
+let cantidadNotas
 
+let respuesta
 let carga = true
-let contador = 0
-let nota = 0
-let sumaNotas = 0
+
 
 const materia = "INGLES"
 
 /* Solicitud De Nombre*/
-nombreAlumno = prompt("Ingresar nombre del Alumno")
-apellidoAlumno = prompt("Ingresar apellido del Alumno")
-const nombreCompleto = nombreAlumno + " " + apellidoAlumno;
+function solictudDatos(){
+    const nombreAlumno = prompt("Ingresar nombre del Alumno")
+    const apellidoAlumno = prompt("Ingresar apellido del Alumno")
+    const nombreCompleto = nombreAlumno + " " + apellidoAlumno;
+    return nombreCompleto
+}
 
-/* Informe De Accion*/
-alert("Realizaremos La carga de notas de " + materia + " Para el Alumno\n\n " + nombreCompleto)
+// Realiza La carga De Notas Por Cantidad Entregada
+function cargaDeNotas(cargas){
+    let contador = 1
+    let nota = 0
+    let sumaNotas = 0
 
-while(carga == true){
-    /* Peticion De Notas*/
-    nota = Number(prompt("Ingrese las notas una por una a continuacion"))
-    sumaNotas = nota + sumaNotas
-    contador ++
+    while(cargas !=0 ){
+        nota = Number(prompt("Ingrese la "+contador+"º del Alumno"))
+        sumaNotas = nota + sumaNotas
+        contador ++
+        cargas --
+    }
+    return sumaNotas
+}
+
+const calcularPromedio = (nota,cantNotas) => nota/cantNotas;
+
+do{
+    let nombre = solictudDatos()
+
+    /* Informe De Accion*/
+    alert("Realizaremos La carga de notas de " + materia + " Para el Alumno\n\n " + nombre)
+
+    //
+    cantidadNotas = Number(prompt("Ingrese la cantidad de notas que desea cargar del alumno"))
+    let notaSinCalculo = cargaDeNotas(cantidadNotas)
+
+    const promedio = calcularPromedio(notaSinCalculo, cantidadNotas);
+
+    alert("El promedio del alumno: "+nombre+" es: "+promedio)
 
     respuesta = true
     while(respuesta == true){
@@ -44,10 +66,4 @@ while(carga == true){
             respuesta = true
         }
     }
-}
-
-/* Calculo Del Promedio*/
-let promedio = sumaNotas / contador
-
-/* Informar Resultado*/
-alert("El promedio del Alumno " + nombreCompleto + "\nEs de: "+ promedio + " para "+ materia)
+}while(carga==true)
