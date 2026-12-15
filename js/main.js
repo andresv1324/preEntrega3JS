@@ -53,7 +53,7 @@ do{
 
     const promedio = calcularPromedio(notaSinCalculo, cantidadNotas);
 
-    alert("El promedio del alumno: "+nombre+" es: "+promedio)
+    alert("El promedio del alumno: "+nombre+" es: "+promedio.toFixed(2))
 
     respuesta = true
     while(respuesta == true){
