@@ -41,7 +41,7 @@ do{
     let controlCantNotas = false
     do{
         cantidadNotas = Number(prompt("Ingrese la cantidad de notas que desea cargar del alumno"))
-        if(cantidadNotas>0){
+        if(Number.isInteger(cantidadNotas) && cantidadNotas>0){
             alert("En la siguiente parte comenzaremos la carga")
             controlCantNotas =true
         }else{
