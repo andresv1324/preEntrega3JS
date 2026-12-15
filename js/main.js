@@ -8,10 +8,11 @@ let carga = true
 const materia = "INGLES"
 
 /* Solicitud De Nombre*/
-function solictudDatos(){
-    const nombreAlumno = prompt("Ingresar nombre del Alumno")
-    const apellidoAlumno = prompt("Ingresar apellido del Alumno")
+function solicitudDatos(mensajeNombre, mensajeApellido){
+    const nombreAlumno = prompt(mensajeNombre)
+    const apellidoAlumno = prompt(mensajeApellido)
     const nombreCompleto = nombreAlumno + " " + apellidoAlumno;
+
     return nombreCompleto
 }
 
@@ -33,7 +34,10 @@ function cargaDeNotas(cargas){
 const calcularPromedio = (nota,cantNotas) => nota/cantNotas;
 
 do{
-    let nombre = solictudDatos()
+    let nombre = solicitudDatos(
+        "Ingresar nombre del Alumno",
+        "Ingresar apellido del Alumno"
+    )
 
     /* Informe De Accion*/
     alert("Realizaremos La carga de notas de " + materia + " Para el Alumno\n\n " + nombre)
