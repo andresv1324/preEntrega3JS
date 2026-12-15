@@ -24,10 +24,12 @@ function cargaDeNotas(cargas){
 
     while(cargas !=0 ){
         nota = Number(prompt("Ingrese la "+contador+"º del Alumno"))
+        console.log("Se cargo la nota "+nota)
         sumaNotas = nota + sumaNotas
         contador ++
         cargas --
     }
+    console.log("En la sumatoria queda "+sumaNotas)
     return sumaNotas
 }
 
@@ -38,6 +40,7 @@ do{
         "Ingresar nombre del Alumno",
         "Ingresar apellido del Alumno"
     )
+    console.log("Se ingreso al alumno"+nombre)
 
     /* Informe De Accion*/
     alert("Realizaremos La carga de notas de " + materia + " Para el Alumno\n\n " + nombre)
