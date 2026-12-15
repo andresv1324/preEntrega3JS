@@ -38,8 +38,17 @@ do{
     /* Informe De Accion*/
     alert("Realizaremos La carga de notas de " + materia + " Para el Alumno\n\n " + nombre)
 
-    //
-    cantidadNotas = Number(prompt("Ingrese la cantidad de notas que desea cargar del alumno"))
+    let controlCantNotas = false
+    do{
+        cantidadNotas = Number(prompt("Ingrese la cantidad de notas que desea cargar del alumno"))
+        if(cantidadNotas>0){
+            alert("En la siguiente parte comenzaremos la carga")
+            controlCantNotas =true
+        }else{
+            alert("INCRESO UN VALOR NO VALIDO")
+        }
+    }while(controlCantNotas==false)
+
     let notaSinCalculo = cargaDeNotas(cantidadNotas)
 
     const promedio = calcularPromedio(notaSinCalculo, cantidadNotas);
